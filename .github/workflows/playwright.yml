@@ -3,6 +3,7 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
     inputs:
       environment:
         description: 'Select environment'
@@ -12,13 +13,14 @@ on:
           - qa
           - prod
         default: "qa"
+
       tag:
         description: 'Select tag'
         required: true
         type: choice
         options:
-            -'@smoke'
-            -'@regression'
+            - '@smoke'
+            - '@regression'
         default: "@smoke"
 jobs:
   test:
