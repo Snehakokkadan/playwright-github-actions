@@ -26,6 +26,9 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      ENV: ${{ inputs.environment || 'prod' }}
+      TEST_TAG: ${{ inputs.tag || '@smoke' }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -41,13 +44,11 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
+      - name: Show selected environment file
+        run: echo "Using env/.env.${ENV}"
+
       - name: Run Playwright tests
         run: npx playwright test --grep "${{inputs.tag}}"
-        env:
-            ENV: ${{ inputs.environment }}
-      
-      - name: Show selected environment file
-        run: echo "Using env/.env.${{ inputs.environment }}"
 
       - name: Upload Playwright HTML Report
         uses: actions/upload-artifact@v4
