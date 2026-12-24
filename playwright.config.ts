@@ -32,7 +32,7 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'https://practicesoftwaretesting.com/',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    headless: false,
+    //headless: false,
     screenshot: 'only-on-failure',
   },
 

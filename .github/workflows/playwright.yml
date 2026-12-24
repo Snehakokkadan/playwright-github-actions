@@ -19,6 +19,7 @@ on:
         options:
             -'@smoke'
             -'@regression'
+        default: "@smoke"
 jobs:
   test:
     timeout-minutes: 60
