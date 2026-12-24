@@ -45,7 +45,11 @@ jobs:
         run: npx playwright test --grep "${{inputs.tag}}"
         env:
             ENV: ${{ inputs.environment }}
-      - name: 📊 Upload Playwright HTML Report
+      
+      - name: Show selected environment file
+        run: echo "Using env/.env.${{ inputs.environment }}"
+
+      - name: Upload Playwright HTML Report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
