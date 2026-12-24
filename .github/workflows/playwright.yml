@@ -8,7 +8,7 @@ on:
         description: 'Select environment'
         required: true
         type: choice
-        opions:
+        options:
           - qa
           - prod
         default: "qa"
@@ -16,7 +16,7 @@ on:
         description: 'Select tag'
         required: true
         type: choice
-          options:
+        options:
             -'@smoke'
             -'@regression'
 jobs:
