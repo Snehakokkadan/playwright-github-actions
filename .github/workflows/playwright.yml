@@ -29,7 +29,7 @@ jobs:
     env:
       ENV: ${{ inputs.environment || 'qa' }}
       TEST_TAG: ${{ inputs.tag || '@regression' }}
-    startegy: 
+    strategy: 
       fail-fast: false
       matrix:
         shardIndex: [1, 2, 3, 4]
