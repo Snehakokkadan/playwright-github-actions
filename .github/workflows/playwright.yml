@@ -27,8 +27,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
-      ENV: ${{ inputs.environment || 'prod' }}
-      TEST_TAG: ${{ inputs.tag || '@smoke' }}
+      ENV: ${{ inputs.environment || 'qa' }}
+      TEST_TAG: ${{ inputs.tag || '@regression' }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Show selected environment file
-        run: echo "Using env/.env.${ENV}"
+        run: echo "Using env/.env.${ENV} and suite selected is ${TEST_TAG}"
 
       - name: Run Playwright tests
         run: npx playwright test --grep "${{inputs.tag}}"
