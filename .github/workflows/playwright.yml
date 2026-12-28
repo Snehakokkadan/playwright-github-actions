@@ -79,7 +79,7 @@ jobs:
         uses: actions/download-artifact@v5
         with:
           path: all-blob-reports
-          pattern: blob-report-*
+          pattern: playwright-blob-report-*
           merge-multiple: true
 
       - name: Merge into HTML Report
@@ -90,5 +90,4 @@ jobs:
         with:
           name: html-report--attempt-${{ github.run_attempt }}
           path: playwright-report
-          retention-days: 14
-
+          retention-days: 7
