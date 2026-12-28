@@ -29,6 +29,11 @@ jobs:
     env:
       ENV: ${{ inputs.environment || 'qa' }}
       TEST_TAG: ${{ inputs.tag || '@regression' }}
+    startegy: 
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4]
+        shardTotal: [4]
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -48,12 +53,12 @@ jobs:
         run: echo "Using env/.env.${ENV} and suite selected is ${TEST_TAG}"
 
       - name: Run Playwright tests
-        run: npx playwright test --grep "${{inputs.tag}}"
+        run: npx playwright test --grep "${{inputs.tag}}" --shard=${{matrix.shardIndex}}/${{matrix.shardTotal}}
 
       - name: Upload Playwright HTML Report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report-${{ inputs.environment }}-${{ inputs.tag }}
-          path: playwright-report/
-          retention-days: 30
+          name: playwright-blob-report-${{ inputs.environment }}-${{ inputs.tag }}-${{matrix.shardIndex}}
+          path: playwright-blob-report/
+          retention-days: 1
