@@ -60,5 +60,5 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-blob-report-${{ inputs.environment }}-${{ inputs.tag }}-${{matrix.shardIndex}}
-          path: playwright-blob-report/
+          path: blob-report/
           retention-days: 1
