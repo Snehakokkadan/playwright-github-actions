@@ -63,7 +63,7 @@ jobs:
           path: blob-report/
           retention-days: 1
   merge-reports:
-    if: ${{ !cancelled}}
+    if: ${{ !cancelled()}}
     needs: [test]
 
     runs-on: ubuntu-latest
